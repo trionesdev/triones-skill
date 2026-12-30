@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "name": "triones-java",
+      "name": "triones-java-spring-boot",
       "source": "./",
       "description": "Triones Java 后端工程规范与脚手架：Spring Boot 3、MyBatis-Plus、PostgreSQL、Liquibase、多租户",
       "category": "development",
