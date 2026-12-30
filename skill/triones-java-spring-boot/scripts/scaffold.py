@@ -72,7 +72,9 @@ def cmd_init(a):
         return text
 
     source = ASSETS / "project"
-    for src in sorted(p for p in source.rglob("*") if p.is_file()):
+    # 跳过 IDE 把模板当工程打开时留下的产物
+    skip = {"target", ".idea", ".vscode"}
+    for src in sorted(p for p in source.rglob("*") if p.is_file() and not skip & set(p.relative_to(source).parts)):
         rel = render(src.relative_to(source).as_posix())
         if rel.endswith("ignore.tmpl"):
             rel = "." + rel[: -len(".tmpl")]

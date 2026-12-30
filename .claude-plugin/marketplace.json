@@ -1,0 +1,22 @@
+{
+  "name": "triones-skill",
+  "owner": {
+    "name": "trionesdev",
+    "url": "https://github.com/trionesdev"
+  },
+  "metadata": {
+    "description": "Triones 工程规范与脚手架 skill 集合"
+  },
+  "plugins": [
+    {
+      "name": "triones-java",
+      "source": "./",
+      "description": "Triones Java 后端工程规范与脚手架：Spring Boot 3、MyBatis-Plus、PostgreSQL、Liquibase、多租户",
+      "category": "development",
+      "strict": false,
+      "skills": [
+        "./skill/triones-java-spring-boot"
+      ]
+    }
+  ]
+}
