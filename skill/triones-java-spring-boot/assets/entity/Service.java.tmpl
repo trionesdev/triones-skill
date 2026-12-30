@@ -1,0 +1,49 @@
+package {{package}}.core.domains.{{domain}}.service.impl;
+
+import com.trionesdev.commons.core.page.PageInfo;
+import com.trionesdev.commons.core.util.PageUtils;
+import {{package}}.core.domains.{{domain}}.dto.{{Entity}}DTO;
+import {{package}}.core.domains.{{domain}}.dto.cmd.{{Entity}}CreateCmd;
+import {{package}}.core.domains.{{domain}}.dto.cmd.{{Entity}}UpdateCmd;
+import {{package}}.core.domains.{{domain}}.dto.query.{{Entity}}Query;
+import {{package}}.core.domains.{{domain}}.internal.{{convertDir}}.{{Entity}}DomainConverter;
+import {{package}}.core.domains.{{domain}}.manager.impl.{{Entity}}Manager;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@RequiredArgsConstructor
+@Service
+public class {{Entity}}Service {
+    private final {{Entity}}DomainConverter converter;
+    private final {{Entity}}Manager {{entity}}Manager;
+
+    public void create{{Entity}}({{Entity}}CreateCmd cmd) {
+        {{entity}}Manager.create{{Entity}}(converter.{{entity}}CreateCmdToEntity(cmd));
+    }
+
+    public void delete{{Entity}}ById(String id) {
+        {{entity}}Manager.delete{{Entity}}ById(id);
+    }
+
+    public void update{{Entity}}ById({{Entity}}UpdateCmd cmd) {
+        {{entity}}Manager.update{{Entity}}ById(converter.{{entity}}UpdateCmdToEntity(cmd));
+    }
+
+    public Optional<{{Entity}}DTO> find{{Entity}}ById(String id) {
+        return {{entity}}Manager.find{{Entity}}ById(id).map(converter::{{entity}}EntityToDto);
+    }
+
+    public List<{{Entity}}DTO> find{{Entity}}List({{Entity}}Query query) {
+        var criteria = converter.{{entity}}QueryToCriteria(query);
+        return converter.{{entity}}EntityToDtoBatch({{entity}}Manager.find{{Entity}}List(criteria));
+    }
+
+    public PageInfo<{{Entity}}DTO> find{{Entity}}Page({{Entity}}Query query) {
+        var criteria = converter.{{entity}}QueryToCriteria(query);
+        var page = {{entity}}Manager.find{{Entity}}Page(criteria);
+        return PageUtils.of(page, converter.{{entity}}EntityToDtoBatch(page.getRows()));
+    }
+}

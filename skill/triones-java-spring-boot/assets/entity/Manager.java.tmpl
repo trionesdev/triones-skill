@@ -1,0 +1,46 @@
+package {{package}}.core.domains.{{domain}}.manager.impl;
+
+import com.trionesdev.commons.core.page.PageInfo;
+import {{package}}.core.domains.{{domain}}.dao.criteria.{{Entity}}Criteria;
+import {{package}}.core.domains.{{domain}}.internal.entity.{{Entity}};
+import {{package}}.core.domains.{{domain}}.repository.impl.{{Entity}}Repository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
+
+@RequiredArgsConstructor
+@Service
+public class {{Entity}}Manager {
+    private final {{Entity}}Repository {{entity}}Repository;
+
+    public void create{{Entity}}({{Entity}} {{entity}}) {
+        {{entity}}Repository.create{{Entity}}({{entity}});
+    }
+
+    public void delete{{Entity}}ById(String id) {
+        {{entity}}Repository.delete{{Entity}}ById(id);
+    }
+
+    public void update{{Entity}}ById({{Entity}} {{entity}}) {
+        {{entity}}Repository.update{{Entity}}ById({{entity}});
+    }
+
+    public Optional<{{Entity}}> find{{Entity}}ById(String id) {
+        return {{entity}}Repository.find{{Entity}}ById(id);
+    }
+
+    public List<{{Entity}}> find{{Entity}}ListByIds(Collection<String> ids) {
+        return {{entity}}Repository.find{{Entity}}ListByIds(ids);
+    }
+
+    public List<{{Entity}}> find{{Entity}}List({{Entity}}Criteria criteria) {
+        return {{entity}}Repository.find{{Entity}}List(criteria);
+    }
+
+    public PageInfo<{{Entity}}> find{{Entity}}Page({{Entity}}Criteria criteria) {
+        return {{entity}}Repository.find{{Entity}}Page(criteria);
+    }
+}

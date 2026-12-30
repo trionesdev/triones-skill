@@ -1,0 +1,57 @@
+package {{package}}.core.domains.{{domain}}.repository.impl;
+
+import com.trionesdev.commons.core.page.PageInfo;
+import com.trionesdev.commons.core.util.PageUtils;
+import {{package}}.core.domains.{{domain}}.dao.criteria.{{Entity}}Criteria;
+import {{package}}.core.domains.{{domain}}.dao.impl.{{Entity}}DAO;
+import {{package}}.core.domains.{{domain}}.internal.{{convertDir}}.{{Entity}}DomainConverter;
+import {{package}}.core.domains.{{domain}}.internal.entity.{{Entity}};
+import lombok.RequiredArgsConstructor;
+import org.apache.commons.collections4.CollectionUtils;
+import org.springframework.stereotype.Repository;
+
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
+@RequiredArgsConstructor
+@Repository
+public class {{Entity}}Repository {
+    private final {{Entity}}DomainConverter converter;
+    private final {{Entity}}DAO {{entity}}DAO;
+
+    public void create{{Entity}}({{Entity}} {{entity}}) {
+        var po = converter.{{entity}}EntityToPo({{entity}});
+        {{entity}}DAO.save(po);
+        {{entity}}.setId(po.getId());
+    }
+
+    public void delete{{Entity}}ById(String id) {
+        {{entity}}DAO.removeById(id);
+    }
+
+    public void update{{Entity}}ById({{Entity}} {{entity}}) {
+        {{entity}}DAO.updateById(converter.{{entity}}EntityToPo({{entity}}));
+    }
+
+    public Optional<{{Entity}}> find{{Entity}}ById(String id) {
+        return Optional.ofNullable({{entity}}DAO.getById(id)).map(converter::{{entity}}PoToEntity);
+    }
+
+    public List<{{Entity}}> find{{Entity}}ListByIds(Collection<String> ids) {
+        if (CollectionUtils.isEmpty(ids)) {
+            return Collections.emptyList();
+        }
+        return converter.{{entity}}PoToEntityBatch({{entity}}DAO.listByIds(ids));
+    }
+
+    public List<{{Entity}}> find{{Entity}}List({{Entity}}Criteria criteria) {
+        return converter.{{entity}}PoToEntityBatch({{entity}}DAO.selectList(criteria));
+    }
+
+    public PageInfo<{{Entity}}> find{{Entity}}Page({{Entity}}Criteria criteria) {
+        var page = {{entity}}DAO.selectPage(criteria);
+        return PageUtils.of(page, converter.{{entity}}PoToEntityBatch(page.getRows()));
+    }
+}

@@ -1,0 +1,19 @@
+package {{package}}.core.domains.{{domain}}.dto.query;
+
+import com.trionesdev.commons.core.page.PageQuery;
+{{imports.query}}
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
+{{jimports.query}}
+
+@EqualsAndHashCode(callSuper = true)
+@Data
+@SuperBuilder
+@AllArgsConstructor
+@NoArgsConstructor
+public class {{Entity}}Query extends PageQuery {
+{{fields.query}}
+}

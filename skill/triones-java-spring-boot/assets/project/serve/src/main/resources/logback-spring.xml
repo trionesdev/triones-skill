@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <springProperty scope="context" name="applicationName" source="spring.application.name"/>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <property name="PATTERN" value="[%d{yyyy-MM-dd HH:mm:ss.SSS}] [${applicationName}] [%X{traceId:-}] [%X{role:-}] [%X{tenantId:-}] [%X{userId:-}] [%X{memberId:-}] %5p --- [%15.15t] %-40.40logger{39} : %m%n%wEx"/>
+    <property name="LOG_FILE" value="${LOG_FILE:-logs/${applicationName}}"/>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${PATTERN}</pattern>
+            <charset>utf8</charset>
+        </encoder>
+    </appender>
+
+    <!-- mybatis-plus 的 log-prefix 为 dao.，SQL 日志由此开关 -->
+    <springProfile name="!prod">
+        <logger name="dao" level="DEBUG"/>
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+        </root>
+    </springProfile>
+
+    <springProfile name="prod">
+        <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>${LOG_FILE}.log</file>
+            <encoder>
+                <pattern>${PATTERN}</pattern>
+                <charset>utf8</charset>
+            </encoder>
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>${LOG_FILE}.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+                <maxFileSize>500MB</maxFileSize>
+                <maxHistory>15</maxHistory>
+                <totalSizeCap>2GB</totalSizeCap>
+            </rollingPolicy>
+        </appender>
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="FILE"/>
+        </root>
+    </springProfile>
+</configuration>

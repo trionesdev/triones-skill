@@ -1,0 +1,34 @@
+package {{package}}.core.domains.{{domain}}.dao.impl;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.trionesdev.commons.core.page.PageInfo;
+import com.trionesdev.commons.mybatisplus.util.MpPageUtils;
+import {{package}}.core.domains.{{domain}}.dao.criteria.{{Entity}}Criteria;
+import {{package}}.core.domains.{{domain}}.dao.mapper.{{Entity}}Mapper;
+import {{package}}.core.domains.{{domain}}.dao.po.{{Entity}}PO;
+{{daoImports}}
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Objects;
+
+@Repository
+public class {{Entity}}DAO extends ServiceImpl<{{Entity}}Mapper, {{Entity}}PO> {
+    private LambdaQueryWrapper<{{Entity}}PO> buildQueryWrapper({{Entity}}Criteria criteria) {
+        LambdaQueryWrapper<{{Entity}}PO> queryWrapper = new LambdaQueryWrapper<>();
+        if (Objects.nonNull(criteria)) {
+{{conditions}}
+        }
+        // id 为雪花 ID，倒序即按创建时间倒序，且保证分页稳定
+        return queryWrapper.orderByDesc({{Entity}}PO::getId);
+    }
+
+    public List<{{Entity}}PO> selectList({{Entity}}Criteria criteria) {
+        return list(buildQueryWrapper(criteria));
+    }
+
+    public PageInfo<{{Entity}}PO> selectPage({{Entity}}Criteria criteria) {
+        return MpPageUtils.of(page(MpPageUtils.page(criteria), buildQueryWrapper(criteria)));
+    }
+}

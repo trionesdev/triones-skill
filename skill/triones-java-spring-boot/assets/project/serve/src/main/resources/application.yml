@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: __ARTIFACT_ID__
+  datasource:
+    driver-class-name: org.postgresql.Driver
+  jackson:
+    locale: zh_CN
+    time-zone: Asia/Shanghai
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: true
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  messages:
+    basename: i18n/validation
+  cache:
+    type: caffeine
+  liquibase:
+    enabled: false
+    change-log: classpath:db/db.changelog-master.xml
+
+mybatis-plus:
+  configuration:
+    default-enum-type-handler: com.trionesdev.commons.mybatisplus.typehandlers.EnumTypeHandler
+    map-underscore-to-camel-case: true
+    log-prefix: dao.
+
+springdoc:
+  show-actuator: false
+
+triones:
+  app:
+    multi-tenant: true
+  exception:
+    resource-paths: i18n/error
+  security:
+    # 免登录路径。新增登录、验证码等匿名接口时在此追加
+    ignored-matchers: /error,/scalar,/scalar/**,/favicon.svg,/v3/api-docs/**,/actuator/health/**
+    # 框架默认只校验是否登录，不区分端；不加此规则时租户 token 也能调用 /admin-api
+    rules:
+      - action: has_role
+        matchers: /admin-api/**
+        roles: ADMIN_USER

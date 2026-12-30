@@ -1,0 +1,19 @@
+package {{package}}.rest.{{side}}.domains.{{domain}}.internal.{{restConvertDir}};
+
+import {{package}}.core.domains.{{domain}}.dto.cmd.{{Entity}}CreateCmd;
+import {{package}}.core.domains.{{domain}}.dto.cmd.{{Entity}}UpdateCmd;
+import {{package}}.rest.{{side}}.domains.{{domain}}.controller.ro.{{Entity}}CreateRO;
+import {{package}}.rest.{{side}}.domains.{{domain}}.controller.ro.{{Entity}}UpdateRO;
+import org.mapstruct.Builder;
+import org.mapstruct.Mapper;
+import org.mapstruct.MappingConstants;
+import org.mapstruct.ReportingPolicy;
+
+@Mapper(componentModel = MappingConstants.ComponentModel.SPRING,
+        builder = @Builder(disableBuilder = true),
+        unmappedTargetPolicy = ReportingPolicy.IGNORE)
+public interface {{Entity}}{{Side}}RestConverter {
+    {{Entity}}CreateCmd {{entity}}CreateRoToCmd({{Entity}}CreateRO args);
+
+    {{Entity}}UpdateCmd {{entity}}UpdateRoToCmd({{Entity}}UpdateRO args);
+}

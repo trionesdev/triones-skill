@@ -1,0 +1,23 @@
+package {{package}}.core.domains.{{domain}}.shared.enums;
+
+import com.trionesdev.commons.model.EnumOption;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@AllArgsConstructor
+@Getter
+public enum {{Enum}} {
+{{constants}}
+
+    private final String label;
+
+    public static List<EnumOption> options() {
+        return Arrays.stream(values()).map(item ->
+                EnumOption.builder().label(item.getLabel()).value(item.name()).build()
+        ).collect(Collectors.toList());
+    }
+}

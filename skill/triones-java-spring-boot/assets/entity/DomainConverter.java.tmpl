@@ -1,0 +1,36 @@
+package {{package}}.core.domains.{{domain}}.internal.{{convertDir}};
+
+import {{package}}.core.domains.{{domain}}.dao.criteria.{{Entity}}Criteria;
+import {{package}}.core.domains.{{domain}}.dao.po.{{Entity}}PO;
+import {{package}}.core.domains.{{domain}}.dto.{{Entity}}DTO;
+import {{package}}.core.domains.{{domain}}.dto.cmd.{{Entity}}CreateCmd;
+import {{package}}.core.domains.{{domain}}.dto.cmd.{{Entity}}UpdateCmd;
+import {{package}}.core.domains.{{domain}}.dto.query.{{Entity}}Query;
+import {{package}}.core.domains.{{domain}}.internal.entity.{{Entity}};
+import org.mapstruct.Builder;
+import org.mapstruct.Mapper;
+import org.mapstruct.MappingConstants;
+import org.mapstruct.ReportingPolicy;
+
+import java.util.List;
+
+@Mapper(componentModel = MappingConstants.ComponentModel.SPRING,
+        builder = @Builder(disableBuilder = true),
+        unmappedTargetPolicy = ReportingPolicy.IGNORE)
+public interface {{Entity}}DomainConverter {
+    {{Entity}} {{entity}}CreateCmdToEntity({{Entity}}CreateCmd cmd);
+
+    {{Entity}} {{entity}}UpdateCmdToEntity({{Entity}}UpdateCmd cmd);
+
+    {{Entity}}Criteria {{entity}}QueryToCriteria({{Entity}}Query query);
+
+    {{Entity}}PO {{entity}}EntityToPo({{Entity}} entity);
+
+    {{Entity}} {{entity}}PoToEntity({{Entity}}PO po);
+
+    List<{{Entity}}> {{entity}}PoToEntityBatch(List<{{Entity}}PO> records);
+
+    {{Entity}}DTO {{entity}}EntityToDto({{Entity}} entity);
+
+    List<{{Entity}}DTO> {{entity}}EntityToDtoBatch(List<{{Entity}}> records);
+}

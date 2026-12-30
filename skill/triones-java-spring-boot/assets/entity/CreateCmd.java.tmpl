@@ -1,0 +1,16 @@
+package {{package}}.core.domains.{{domain}}.dto.cmd;
+
+{{imports.plain}}
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
+{{jimports.plain}}
+
+@Data
+@SuperBuilder
+@AllArgsConstructor
+@NoArgsConstructor
+public class {{Entity}}CreateCmd {
+{{fields.plain}}
+}

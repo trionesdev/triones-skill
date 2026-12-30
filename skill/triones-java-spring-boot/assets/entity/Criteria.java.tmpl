@@ -1,0 +1,19 @@
+package {{package}}.core.domains.{{domain}}.dao.criteria;
+
+import com.trionesdev.commons.core.page.PageCriteria;
+{{imports.query}}
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
+{{jimports.query}}
+
+@EqualsAndHashCode(callSuper = true)
+@Data
+@SuperBuilder
+@AllArgsConstructor
+@NoArgsConstructor
+public class {{Entity}}Criteria extends PageCriteria {
+{{fields.query}}
+}

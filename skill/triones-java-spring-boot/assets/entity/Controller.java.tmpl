@@ -1,0 +1,80 @@
+package {{package}}.rest.{{side}}.domains.{{domain}}.controller.impl;
+
+import com.trionesdev.commons.core.page.PageInfo;
+{{optionImport}}
+import {{package}}.core.domains.{{domain}}.dto.{{Entity}}DTO;
+import {{package}}.core.domains.{{domain}}.dto.query.{{Entity}}Query;
+import {{package}}.core.domains.{{domain}}.service.impl.{{Entity}}Service;
+{{enumImports}}
+import {{package}}.rest.{{side}}.domains.{{domain}}.controller.ro.{{Entity}}CreateRO;
+import {{package}}.rest.{{side}}.domains.{{domain}}.controller.ro.{{Entity}}UpdateRO;
+import {{package}}.rest.{{side}}.domains.{{domain}}.internal.{{Domain}}RestConstants;
+import {{package}}.rest.{{side}}.domains.{{domain}}.internal.{{restConvertDir}}.{{Entity}}{{Side}}RestConverter;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+{{controllerImports}}
+import java.util.List;
+
+@Tag(name = "{{domainLabel}}/{{label}}")
+@RequiredArgsConstructor
+@RestController("{{side}}{{Entity}}Controller")
+@RequestMapping({{Domain}}RestConstants.{{DOMAIN}}_PATH)
+public class {{Entity}}Controller {
+    private final {{Entity}}{{Side}}RestConverter converter;
+    private final {{Entity}}Service {{entity}}Service;
+
+{{optionEndpoints}}
+    @Operation(summary = "创建{{label}}")
+    @PostMapping("{{plural}}")
+    public void create{{Entity}}(@Validated @RequestBody {{Entity}}CreateRO args) {
+        {{entity}}Service.create{{Entity}}(converter.{{entity}}CreateRoToCmd(args));
+    }
+
+    @Operation(summary = "根据ID删除{{label}}")
+    @DeleteMapping("{{plural}}/{id}")
+    public void delete{{Entity}}ById(@PathVariable String id) {
+        {{entity}}Service.delete{{Entity}}ById(id);
+    }
+
+    @Operation(summary = "根据ID更新{{label}}")
+    @PutMapping("{{plural}}/{id}")
+    public void update{{Entity}}ById(@PathVariable String id, @Validated @RequestBody {{Entity}}UpdateRO args) {
+        var cmd = converter.{{entity}}UpdateRoToCmd(args);
+        cmd.setId(id);
+        {{entity}}Service.update{{Entity}}ById(cmd);
+    }
+
+    @Operation(summary = "根据ID查询{{label}}")
+    @GetMapping("{{plural}}/{id}")
+    public {{Entity}}DTO find{{Entity}}ById(@PathVariable String id) {
+        return {{entity}}Service.find{{Entity}}ById(id).orElse(null);
+    }
+
+    @Operation(summary = "查询{{label}}列表")
+    @GetMapping("{{kebab}}/list")
+    public List<{{Entity}}DTO> find{{Entity}}List(
+{{listParams}}
+    ) {
+        var query = {{Entity}}Query.builder()
+{{queryBuilder}}
+                .build();
+        return {{entity}}Service.find{{Entity}}List(query);
+    }
+
+    @Operation(summary = "分页查询{{label}}")
+    @GetMapping("{{kebab}}/page")
+    public PageInfo<{{Entity}}DTO> find{{Entity}}Page(
+{{pageParams}}
+    ) {
+        var query = {{Entity}}Query.builder()
+                .pageNum(pageNum)
+                .pageSize(pageSize)
+{{queryBuilder}}
+                .build();
+        return {{entity}}Service.find{{Entity}}Page(query);
+    }
+}
