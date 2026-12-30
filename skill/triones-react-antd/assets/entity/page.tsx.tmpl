@@ -1,0 +1,112 @@
+import {useState} from "react"
+import {PlusOutlined, SyncOutlined} from "@ant-design/icons"
+import {Box, GridTable, {{searchToolbarImport}}TableToolbar} from "@trionesdev/antd-react-ext"
+import {useRequest} from "ahooks"
+import {{{pageAntd}}} from "antd"
+import type {TableColumnsType} from "antd"
+{{pageDayjsImport}}
+import {PANEL_PADDING} from "@commons/commons.constants.ts"
+import type {PageParams} from "@commons/commons.types.ts"
+{{optionTagImport}}
+{{pageOptionsImport}}
+import type {{{pageTypes}}} from "@domains/{{domain}}"
+import {{{entity}}Api} from "@domains/{{domain}}/api"
+import type {{{Entity}}QueryParams} from "@domains/{{domain}}/api/{{kebab}}.api.ts"
+import {{{Entity}}Form} from "./{{Entity}}Form.tsx"
+
+const {{Entities}}Page = () => {
+    const [modal, modalContext] = Modal.useModal()
+    const [editing, setEditing] = useState<{ id?: string }>()
+    const [query, setQuery] = useState<PageParams & {{Entity}}QueryParams>({pageNum: 1, pageSize: 10})
+    const {data, error, loading, refresh} = useRequest(() => {{entity}}Api.get{{Entity}}Page(query), {
+        refreshDeps: [query],
+        onSuccess: (page) => {
+            // 删除末页最后一条后回到有数据的页
+            const lastPage = Math.max(1, Math.ceil((page.total ?? 0) / query.pageSize))
+            if (query.pageNum > lastPage) {
+                setQuery({...query, pageNum: lastPage})
+            }
+        },
+    })
+
+{{searchHandler}}
+    const confirmDelete = (record: {{Entity}}DTO) => {
+        modal.confirm({
+            title: "删除{{label}}",
+            content: {{deleteContent}},
+            okText: "删除",
+            okButtonProps: {danger: true},
+            onOk: async () => {
+                try {
+                    await {{entity}}Api.delete{{Entity}}ById(record.id!)
+                    void message.success("删除成功")
+                    refresh()
+                } catch (e) {
+                    void message.error((e as Error).message || "删除失败，请重试")
+                }
+            },
+        })
+    }
+
+    const columns: TableColumnsType<{{Entity}}DTO> = [
+{{columns}}
+        {
+            title: "操作",
+            key: "actions",
+            width: 128,
+            fixed: "right",
+            render: (_, record) => (
+                <Space size={0}>
+                    <Button size="small" type="link" onClick={() => setEditing({id: record.id})}>编辑</Button>
+                    <Button size="small" type="link" danger onClick={() => confirmDelete(record)}>删除</Button>
+                </Space>
+            ),
+        },
+    ]
+
+    return (
+        <Flex vertical gap={12} style={{height: "100%", padding: PANEL_PADDING, boxSizing: "border-box"}}>
+            {modalContext}
+            {editing && (
+                <{{Entity}}Form
+                    id={editing.id}
+                    onClose={() => setEditing(undefined)}
+                    onSaved={() => {
+                        setEditing(undefined)
+                        refresh()
+                    }}
+                />
+            )}
+{{searchToolbar}}
+            {error && !loading && (
+                <Alert type="error" showIcon title={error.message || "{{label}}加载失败"}
+                       action={<Button size="small" onClick={refresh}>重试</Button>}/>
+            )}
+            <Box fit>
+                <GridTable
+                    fit
+                    size="small"
+                    rowKey="id"
+                    columns={columns}
+                    dataSource={error ? [] : data?.rows ?? []}
+                    loading={loading}
+                    scroll={{x: {{scrollX}}}}
+                    toolbar={<TableToolbar
+                        title={<Button type="primary" icon={<PlusOutlined/>} onClick={() => setEditing({})}>新建{{label}}</Button>}
+                        extra={<Button type="text" aria-label="刷新列表" title="刷新列表" icon={<SyncOutlined/>}
+                                       disabled={loading} onClick={refresh}/>}
+                    />}
+                    pagination={{
+                        current: query.pageNum,
+                        pageSize: query.pageSize,
+                        total: data?.total ?? 0,
+                        showSizeChanger: true,
+                        onChange: (pageNum, pageSize) => setQuery(current => ({...current, pageNum, pageSize})),
+                    }}
+                />
+            </Box>
+        </Flex>
+    )
+}
+
+export default {{Entities}}Page

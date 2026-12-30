@@ -1,0 +1,14 @@
+import type {FC} from "react"
+import {FetchSelect, type FetchSelectProps} from "@trionesdev/antd-react-ext"
+import {{{entity}}Api} from "../../api"
+
+type {{Entity}}SelectProps = Omit<FetchSelectProps, "fetchOptions">
+
+// fetchOptions 是 FetchSelect 的 effect 依赖，放在组件外保持引用稳定，否则父组件每次渲染都会重新请求
+const fetchOptions = ({{selectArg}}) => {{entity}}Api.get{{Entity}}List({{selectParams}})
+
+export const {{Entity}}Select: FC<{{Entity}}SelectProps> = ({fieldNames, ...rest}) => {
+    return <FetchSelect placeholder="请选择{{label}}" {{selectSearch}}{...rest}
+                        fieldNames={{value: "id", label: "{{selectLabel}}", ...fieldNames}}
+                        fetchOptions={fetchOptions}/>
+}

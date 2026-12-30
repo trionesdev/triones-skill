@@ -1,5 +1,6 @@
 # IDE 把模板当工程打开时产生的编译产物
 target/
+node_modules/
 __pycache__/
 .idea/
 .vscode/

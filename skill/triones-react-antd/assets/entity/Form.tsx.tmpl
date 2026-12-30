@@ -1,0 +1,57 @@
+import {useRequest} from "ahooks"
+import {{{formAntd}}, message} from "antd"
+{{dayjsImport}}
+import {{{FormComponent}}} from "@trionesdev/antd-react-ext"
+{{optionsImport}}
+import {{{entity}}Api} from "@domains/{{domain}}/api"
+import type {{{Entity}}Input} from "@domains/{{domain}}/api/{{kebab}}.api.ts"
+
+type {{Entity}}FormProps = {
+    /** 为空表示新建 */
+    id?: string
+    onClose: () => void
+    onSaved: () => void
+}
+
+/** 由父组件按需挂载，卸载即重置，因此不需要 open 和 resetFields */
+export const {{Entity}}Form = ({id, onClose, onSaved}: {{Entity}}FormProps) => {
+    const {data, loading} = useRequest(async () => {
+        const record = await {{entity}}Api.get{{Entity}}ById(id!)
+        if (!record) {
+            throw new Error("{{label}}不存在或已被删除")
+        }
+        return record
+    }, {
+        ready: !!id,
+        onError: (error) => {
+            void message.error(error.message || "加载失败，请重试")
+            onClose()
+        },
+    })
+
+    // 必须返回 Promise：组件据此显示提交中并阻止重复提交
+    const submit = async (values: {{Entity}}Input) => {
+{{submitValues}}
+        if (id) {
+            await {{entity}}Api.update{{Entity}}ById(id, input)
+        } else {
+            await {{entity}}Api.create{{Entity}}(input)
+        }
+        void message.success("保存成功")
+        onSaved()
+    }
+
+    return (
+        <{{FormComponent}}<{{Entity}}Input>
+            open
+            title={id ? "编辑{{label}}" : "新建{{label}}"}
+            loading={loading}
+            {{formClose}}
+            formProps={{layout: "vertical", initialValues: data}}
+            onSubmit={submit}
+            onSubmitError={(error) => void message.error((error as Error).message || "保存失败，请重试")}
+        >
+{{formItems}}
+        </{{FormComponent}}>
+    )
+}

@@ -1,0 +1,37 @@
+import {BaseApi} from "@commons/http/base.api.ts"
+import type {PageInfo, PageParams} from "@commons/commons.types.ts"
+import type {{{Entity}}DTO} from "../dto/{{kebab}}.dto.ts"
+{{apiEnumImport}}
+
+export type {{Entity}}QueryParams = {{queryType}}
+
+/** 更新为整体覆盖：未提交的非必填字段会被清空 */
+export type {{Entity}}Input = {{inputType}}
+
+export class {{Entity}}Api extends BaseApi {
+    private baseUri = "/{{domain}}"
+
+    create{{Entity}}(data: {{Entity}}Input) {
+        return this.post<void>(`${this.baseUri}/{{plural}}`, data)
+    }
+
+    delete{{Entity}}ById(id: string) {
+        return this.delete<void>(`${this.baseUri}/{{plural}}/${id}`)
+    }
+
+    update{{Entity}}ById(id: string, data: {{Entity}}Input) {
+        return this.put<void>(`${this.baseUri}/{{plural}}/${id}`, data)
+    }
+
+    get{{Entity}}ById(id: string) {
+        return this.get<{{Entity}}DTO | undefined>(`${this.baseUri}/{{plural}}/${id}`)
+    }
+
+    get{{Entity}}List(params?: {{Entity}}QueryParams) {
+        return this.get<{{Entity}}DTO[]>(`${this.baseUri}/{{kebab}}/list`, {params})
+    }
+
+    get{{Entity}}Page(params: PageParams & {{Entity}}QueryParams) {
+        return this.get<PageInfo<{{Entity}}DTO>>(`${this.baseUri}/{{kebab}}/page`, {params})
+    }
+}
